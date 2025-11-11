@@ -1,7 +1,5 @@
 package store.esgseed.api.emission.service;
 
-import java.util.List;
-
 import store.esgseed.api.common.domain.Messenger;
 import store.esgseed.api.emission.domain.EmissionDTO;
 

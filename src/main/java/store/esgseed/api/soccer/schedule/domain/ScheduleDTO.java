@@ -1,9 +1,11 @@
 package store.esgseed.api.soccer.schedule.domain;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+@Builder
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -11,13 +13,13 @@ public class ScheduleDTO {
     
     private String scheDate;
 
-    private String stadiumId;
+    private String stadiumUk;
 
     private String gubun;
 
-    private String hometeamId;
+    private String hometeamUk;
 
-    private String awayteamId;
+    private String awayteamUk;
 
     private String homeScore;
 

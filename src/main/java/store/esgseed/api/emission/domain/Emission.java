@@ -10,7 +10,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "emissions")
-public class EmissionEntity {
+public class Emission {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

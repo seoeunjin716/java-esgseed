@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 import store.esgseed.api.common.domain.Messenger;
 import store.esgseed.api.soccer.stadium.domain.StadiumDTO;
-import store.esgseed.api.soccer.stadium.domain.StadiumEntity;
+import store.esgseed.api.soccer.stadium.domain.Stadium;
 import store.esgseed.api.soccer.stadium.repository.StadiumRepository;
 
 @Service
@@ -16,10 +16,10 @@ public class StadiumServiceImpl implements StadiumService {
 
     @Override
     public Messenger save(StadiumDTO stadium) {
-        StadiumEntity entity = new StadiumEntity();
-        entity.setStadiumId(stadium.getStadiumId());
+        Stadium entity = new Stadium();
+
         entity.setStadiumName(stadium.getStadiumName());
-        entity.setHometeamId(stadium.getHometeamId());
+        entity.setHometeamUk(stadium.getHometeamUk());
         entity.setSeatCount(stadium.getSeatCount());
         entity.setAddress(stadium.getAddress());
         entity.setDdd(stadium.getDdd());
@@ -29,17 +29,16 @@ public class StadiumServiceImpl implements StadiumService {
     }
 
     @Override
-    public Messenger delete(String stadiumId) {
-        stadiumRepository.deleteById(stadiumId);
+    public Messenger delete(Long id) {
+        stadiumRepository.deleteById(id);
         return Messenger.builder().code(200).message("성공").build();
     }
 
     @Override
     public Messenger update(StadiumDTO stadium) {
-        StadiumEntity entity = new StadiumEntity();
-        entity.setStadiumId(stadium.getStadiumId());
+        Stadium entity = new Stadium();
         entity.setStadiumName(stadium.getStadiumName());
-        entity.setHometeamId(stadium.getHometeamId());
+        entity.setHometeamUk(stadium.getHometeamUk());
         entity.setSeatCount(stadium.getSeatCount());
         entity.setAddress(stadium.getAddress());
         entity.setDdd(stadium.getDdd());
@@ -49,8 +48,8 @@ public class StadiumServiceImpl implements StadiumService {
     }
 
     @Override
-    public Messenger findById(String stadiumId) {
-        stadiumRepository.findById(stadiumId);
+    public Messenger findById(Long id) {
+        stadiumRepository.findById(id);
         return Messenger.builder().code(200).message("성공").build();
     }
 

@@ -26,19 +26,19 @@ public class ScheduleController {
         return scheduleService.save(schedule);
     }
 
-    @DeleteMapping("/{scheDate}")
-    public Messenger delete(@PathVariable String scheDate) {
-        return scheduleService.delete(scheDate);
+    @DeleteMapping("/{id}")
+    public Messenger delete(@PathVariable Long id) {
+        return scheduleService.delete(id);
     }
 
-    @PutMapping("/{scheDate}")
+    @PutMapping("/{id}")
     public Messenger update(@RequestBody ScheduleDTO schedule) {
         return scheduleService.update(schedule);
     }
 
-    @GetMapping("/id/{scheDate}")
-    public Messenger findById(@PathVariable String scheDate) {
-        return scheduleService.findById(scheDate);
+    @GetMapping("/id/{id}")
+    public Messenger findById(@PathVariable Long id) {
+        return scheduleService.findById(id);
     }
 
     @GetMapping("/all")

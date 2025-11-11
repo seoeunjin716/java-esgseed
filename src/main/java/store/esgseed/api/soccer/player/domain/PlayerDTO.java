@@ -2,15 +2,17 @@ package store.esgseed.api.soccer.player.domain;
 
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+@Builder
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class PlayerDTO {
     
-    private String playerId;
+    private String playerUk;
 
     private String playerName;
 
@@ -34,6 +36,6 @@ public class PlayerDTO {
 
     private String weight;
 
-    private String teamId;
+    private String teamUk;
     
 }

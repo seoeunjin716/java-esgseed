@@ -5,8 +5,12 @@ import store.esgseed.api.soccer.stadium.domain.StadiumDTO;
 
 public interface StadiumService {
     Messenger save(StadiumDTO stadium);
-    Messenger delete(String stadiumId);
+    Messenger delete(Long id);
     Messenger update(StadiumDTO stadium);
-    Messenger findById(String stadiumId);
+    Messenger findById(Long id);
     Messenger findAll();
 }
+
+
+
+

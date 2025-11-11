@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 import store.esgseed.api.common.domain.Messenger;
 import store.esgseed.api.soccer.player.domain.PlayerDTO;
-import store.esgseed.api.soccer.player.domain.PlayerEntity;
+import store.esgseed.api.soccer.player.domain.Player;
 import store.esgseed.api.soccer.player.repository.PlayerRepository;
 
 @Service
@@ -16,8 +16,7 @@ public class PlayerServiceImpl implements PlayerService {
 
     @Override
     public Messenger save(PlayerDTO player) {
-        PlayerEntity entity = new PlayerEntity();
-        entity.setPlayerId(player.getPlayerId());
+        Player entity = new Player();
         entity.setPlayerName(player.getPlayerName());
         entity.setEPlayerName(player.getEPlayerName());
         entity.setNickname(player.getNickname());
@@ -29,21 +28,19 @@ public class PlayerServiceImpl implements PlayerService {
         entity.setSolar(player.getSolar());
         entity.setHeight(player.getHeight());
         entity.setWeight(player.getWeight());
-        entity.setTeamId(player.getTeamId());
         playerRepository.save(entity);
         return Messenger.builder().code(200).message("성공").build();
     }
 
     @Override
-    public Messenger delete(String playerId) {
-        playerRepository.deleteById(playerId);
+    public Messenger delete(Long id) {
+        playerRepository.deleteById(id);
         return Messenger.builder().code(200).message("성공").build();
     }
 
     @Override
     public Messenger update(PlayerDTO player) {
-        PlayerEntity entity = new PlayerEntity();
-        entity.setPlayerId(player.getPlayerId());
+        Player entity = new Player();
         entity.setPlayerName(player.getPlayerName());
         entity.setEPlayerName(player.getEPlayerName());
         entity.setNickname(player.getNickname());
@@ -55,14 +52,13 @@ public class PlayerServiceImpl implements PlayerService {
         entity.setSolar(player.getSolar());
         entity.setHeight(player.getHeight());
         entity.setWeight(player.getWeight());
-        entity.setTeamId(player.getTeamId());
         playerRepository.save(entity);
         return Messenger.builder().code(200).message("성공").build();
     }
 
     @Override
-    public Messenger findById(String playerId) {
-        playerRepository.findById(playerId);
+    public Messenger findById(Long id) {
+        playerRepository.findById(id);
         return Messenger.builder().code(200).message("성공").build();
     }
 

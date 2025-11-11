@@ -5,8 +5,8 @@ import store.esgseed.api.soccer.player.domain.PlayerDTO;
 
 public interface PlayerService {
     Messenger save(PlayerDTO player);
-    Messenger delete(String playerId);
+    Messenger delete(Long id);
     Messenger update(PlayerDTO player);
-    Messenger findById(String playerId);
+    Messenger findById(Long id);
     Messenger findAll();
 }

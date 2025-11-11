@@ -5,8 +5,8 @@ import store.esgseed.api.soccer.schedule.domain.ScheduleDTO;
 
 public interface ScheduleService {
     Messenger save(ScheduleDTO schedule);
-    Messenger delete(String scheDate);
+    Messenger delete(Long id);
     Messenger update(ScheduleDTO schedule);
-    Messenger findById(String scheDate);
+    Messenger findById(Long id);
     Messenger findAll();
 }

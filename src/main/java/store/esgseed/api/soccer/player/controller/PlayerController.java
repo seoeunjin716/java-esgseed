@@ -26,18 +26,18 @@ public class PlayerController {
         return playerService.save(player);
     }
 
-    @DeleteMapping("/{playerId}")
-    public Messenger delete(@PathVariable String playerId) {
+    @DeleteMapping("/{id}")
+    public Messenger delete(@PathVariable Long playerId) {
         return playerService.delete(playerId);
     }
 
-    @PutMapping("/{playerId}")
+    @PutMapping("/{id}")
     public Messenger update(@RequestBody PlayerDTO player) {
         return playerService.update(player);
     }
 
     @GetMapping("/id/{playerId}")
-    public Messenger findById(@PathVariable String playerId) {
+    public Messenger findById(@PathVariable Long playerId) {
         return playerService.findById(playerId);
     }
 

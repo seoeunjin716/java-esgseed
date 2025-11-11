@@ -26,18 +26,18 @@ public class TeamController {
         return teamService.save(team);
     }
 
-    @DeleteMapping("/{teamId}")
-    public Messenger delete(@PathVariable String teamId) {
+    @DeleteMapping("/{id}")
+    public Messenger delete(@PathVariable Long teamId) {
         return teamService.delete(teamId);
     }
 
-    @PutMapping("/{teamId}")
+    @PutMapping("/{id}")
     public Messenger update(@RequestBody TeamDTO team) {
         return teamService.update(team);
     }
 
-    @GetMapping("/id/{teamId}")
-    public Messenger findById(@PathVariable String teamId) {
+    @GetMapping("/id/{id}")
+    public Messenger findById(@PathVariable Long teamId) {
         return teamService.findById(teamId);
     }
 

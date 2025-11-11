@@ -26,18 +26,18 @@ public class StadiumController {
         return stadiumService.save(stadium);
     }
 
-    @DeleteMapping("/{stadiumId}")
-    public Messenger delete(@PathVariable String stadiumId) {
+    @DeleteMapping("/{id}")
+    public Messenger delete(@PathVariable Long stadiumId) {
         return stadiumService.delete(stadiumId);
     }
 
-    @PutMapping("/{stadiumId}")
+    @PutMapping("/{id}")
     public Messenger update(@RequestBody StadiumDTO stadium) {
         return stadiumService.update(stadium);
     }
 
-    @GetMapping("/id/{stadiumId}")
-    public Messenger findById(@PathVariable String stadiumId) {
+    @GetMapping("/id/{id}")
+    public Messenger findById(@PathVariable Long stadiumId) {
         return stadiumService.findById(stadiumId);
     }
 

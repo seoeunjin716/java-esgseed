@@ -1,15 +1,17 @@
 package store.esgseed.api.soccer.team.domain;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+@Builder
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class TeamDTO {
 
-    private String teamId;       // PK
+    private String teamUk;       // PK
 
     private String regionName;
 
@@ -35,6 +37,6 @@ public class TeamDTO {
 
     private String owner;
 
-    private String stadiumId;    // stadium.stadium_id 연관
+    private String stadiumUk;    // stadium.stadium_id 연관
     
 }

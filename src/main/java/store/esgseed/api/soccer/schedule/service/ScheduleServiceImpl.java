@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 import store.esgseed.api.common.domain.Messenger;
 import store.esgseed.api.soccer.schedule.domain.ScheduleDTO;
-import store.esgseed.api.soccer.schedule.domain.ScheduleEntity;
+import store.esgseed.api.soccer.schedule.domain.Schedule;
 import store.esgseed.api.soccer.schedule.repository.ScheduleRepository;
 
 @Service
@@ -16,12 +16,12 @@ public class ScheduleServiceImpl implements ScheduleService {
 
     @Override
     public Messenger save(ScheduleDTO schedule) {
-        ScheduleEntity entity = new ScheduleEntity();
+        Schedule entity = new Schedule();
         entity.setScheDate(schedule.getScheDate());
-        entity.setStadiumId(schedule.getStadiumId());
+        entity.setStadiumUk(schedule.getStadiumUk());
         entity.setGubun(schedule.getGubun());
-        entity.setHometeamId(schedule.getHometeamId());
-        entity.setAwayteamId(schedule.getAwayteamId());
+        entity.setHometeamUk(schedule.getHometeamUk());
+        entity.setAwayteamUk(schedule.getAwayteamUk());
         entity.setHomeScore(schedule.getHomeScore());
         entity.setAwayScore(schedule.getAwayScore());
         scheduleRepository.save(entity);
@@ -29,21 +29,19 @@ public class ScheduleServiceImpl implements ScheduleService {
     }
 
     @Override
-    public Messenger delete(String scheDate) {
-        scheduleRepository.findAll().stream()
-                .filter(e -> scheDate.equals(e.getScheDate()))
-                .forEach(scheduleRepository::delete);
+    public Messenger delete(Long id) {
+        scheduleRepository.deleteById(id);
         return Messenger.builder().code(200).message("성공").build();
     }
 
     @Override
     public Messenger update(ScheduleDTO schedule) {
-        ScheduleEntity entity = new ScheduleEntity();
+        Schedule entity = new Schedule();
         entity.setScheDate(schedule.getScheDate());
-        entity.setStadiumId(schedule.getStadiumId());
+        entity.setStadiumUk(schedule.getStadiumUk());
         entity.setGubun(schedule.getGubun());
-        entity.setHometeamId(schedule.getHometeamId());
-        entity.setAwayteamId(schedule.getAwayteamId());
+        entity.setHometeamUk(schedule.getHometeamUk());
+        entity.setAwayteamUk(schedule.getAwayteamUk());
         entity.setHomeScore(schedule.getHomeScore());
         entity.setAwayScore(schedule.getAwayScore());
         scheduleRepository.save(entity);
@@ -51,10 +49,8 @@ public class ScheduleServiceImpl implements ScheduleService {
     }
 
     @Override
-    public Messenger findById(String scheDate) {
-        scheduleRepository.findAll().stream()
-                .filter(e -> scheDate.equals(e.getScheDate()))
-                .findFirst();
+    public Messenger findById(Long id) {
+        scheduleRepository.findById(id);
         return Messenger.builder().code(200).message("성공").build();
     }
 
